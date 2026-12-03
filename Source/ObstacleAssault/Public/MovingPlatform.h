@@ -23,12 +23,22 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
-	UPROPERTY(EditAnywhere, Category = "Moving Platform")
-	FVector PlatformVelocity = FVector(100, 0, 0);     //Platform Speed
+
+private:
 
 	UPROPERTY(EditAnywhere, Category = "Moving Platform")
-	float MoveDistance = 100;
+	FVector PlatformVelocity = FVector(0, 0, 100);     //Platform Speed
+
+	UPROPERTY(EditAnywhere, Category = "Moving Platform")
+	float MoveDistance = 500;
 
 	// Without UPROPERTY() because it is not exposed for Blueprint, it will be a variable that is only used in C++ code
 	FVector StartLocation;
+
+	void MovePlatform(float DeltaTime);
+	void RotatePlatform(float DeltaTime);
+
+	bool ShouldPlatformReturn() const;
+
+	float GetDistanceMoved() const;
 };
