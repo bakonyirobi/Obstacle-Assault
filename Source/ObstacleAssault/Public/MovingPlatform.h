@@ -26,11 +26,14 @@ public:
 
 private:
 
-	UPROPERTY(EditAnywhere, Category = "Moving Platform")
+	UPROPERTY(EditAnywhere, Category = "Moving")
 	FVector PlatformVelocity = FVector(0, 0, 100);     //Platform Speed
 
-	UPROPERTY(EditAnywhere, Category = "Moving Platform")
+	UPROPERTY(EditAnywhere, Category = "Moving")
 	float MoveDistance = 500;
+
+	UPROPERTY(EditAnywhere, Category = "Rotation")
+	FRotator RotationVelocity;     //Platform Rotation Speed
 
 	// Without UPROPERTY() because it is not exposed for Blueprint, it will be a variable that is only used in C++ code
 	FVector StartLocation;
